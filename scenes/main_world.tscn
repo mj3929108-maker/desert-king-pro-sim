@@ -1,0 +1,205 @@
+[gd_scene load_steps=30 format=3 uid="uid://omnimainworld4"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/chunk_streamer.gd" id="3_chunks"]
+[ext_resource type="Script" path="res://scripts/narrative_director.gd" id="4_story"]
+[ext_resource type="Script" path="res://scripts/infinite_map_multiplier.gd" id="5_mapmult"]
+[ext_resource type="Script" path="res://scripts/crowd_spawner_goap.gd" id="6_crowd"]
+[ext_resource type="Script" path="res://scripts/living_world_physics.gd" id="7_living"]
+[ext_resource type="Script" path="res://scripts/enterable_buildings_gen.gd" id="8_buildings"]
+[ext_resource type="Script" path="res://scripts/world_glb_binder.gd" id="9_binder"]
+[ext_resource type="Script" path="res://scripts/world_loader.gd" id="10_worldloader"]
+[ext_resource type="PackedScene" path="res://scenes/vehicle.tscn" id="11_vehicle"]
+[ext_resource type="PackedScene" path="res://assets/maps/arena.glb" id="12_glb"]
+[ext_resource type="PackedScene" path="res://assets/maps/city.glb" id="13_glb"]
+[ext_resource type="PackedScene" path="res://assets/maps/dunes.glb" id="14_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/world_building.glb" id="15_glb"]
+[ext_resource type="PackedScene" path="res://assets/chars/driver.glb" id="16_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/npc_civilian_f1_2.glb" id="17_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/npc_civilian_m2_3.glb" id="18_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/npc_merchant_4.glb" id="19_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/npc_soldier_5.glb" id="20_glb"]
+[ext_resource type="PackedScene" path="res://assets/cars/lc300.glb" id="21_glb"]
+[ext_resource type="PackedScene" path="res://assets/cars/shas.glb" id="22_glb"]
+[ext_resource type="PackedScene" path="res://assets/cars/patrol.glb" id="23_glb"]
+[ext_resource type="PackedScene" path="res://assets/cars/hilux.glb" id="24_glb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_main"]
+sky_horizon_color = Color(0.76, 0.72, 0.65, 1)
+sky_top_color = Color(0.18, 0.34, 0.62, 1)
+ground_bottom_color = Color(0.18, 0.14, 0.1, 1)
+ground_horizon_color = Color(0.66, 0.58, 0.48, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_main")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+tonemap_mode = 3
+ssr_enabled = false
+ssao_enabled = false
+sdfgi_enabled = false
+glow_enabled = false
+fog_enabled = true
+fog_light_color = Color(0.72, 0.68, 0.62, 1)
+fog_density = 0.0042
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(10000, 2, 10000)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_world"]
+agent_radius = 0.6
+agent_height = 1.9
+
+[node name="MainWorld" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 48, 0)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_mode = 2
+directional_shadow_max_distance = 85.0
+
+[node name="SafetyFloorCollider" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafetyFloorCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.05, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_world")
+
+[node name="ChunkStreamer" type="Node3D" parent="."]
+script = ExtResource("3_chunks")
+chunk_size_meters = 2000
+max_loaded_chunks = 9
+
+[node name="InfiniteMapMultiplier" type="Node3D" parent="."]
+script = ExtResource("5_mapmult")
+
+[node name="CrowdSpawnerGOAP" type="Node3D" parent="."]
+script = ExtResource("6_crowd")
+
+[node name="LivingWorldPhysics" type="Node3D" parent="."]
+script = ExtResource("7_living")
+
+[node name="EnterableBuildingsGen" type="Node3D" parent="."]
+script = ExtResource("8_buildings")
+
+[node name="NarrativeDirector" type="Node" parent="."]
+script = ExtResource("4_story")
+
+[node name="CutscenePath" type="Path3D" parent="NarrativeDirector"]
+
+[node name="CutsceneFollow" type="PathFollow3D" parent="NarrativeDirector/CutscenePath"]
+
+[node name="CutsceneCamera" type="Camera3D" parent="NarrativeDirector/CutscenePath/CutsceneFollow"]
+
+[node name="WorldGlbBinder" type="Node3D" parent="."]
+script = ExtResource("9_binder")
+
+[node name="WorldLoader" type="Node3D" parent="."]
+script = ExtResource("10_worldloader")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="PrimaryVehicle" parent="." instance=ExtResource("11_vehicle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.25, -4)
+metadata/expected_asset_glb = "res://assets/cars/lc300.glb"
+
+[node name="VehicleRealModel_1" parent="PrimaryVehicle/GLBModelRoot" instance=ExtResource("21_glb")]
+metadata/grounded_y_zero = true
+
+[node name="Vehicle_2_shas" parent="." instance=ExtResource("11_vehicle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0.25, -12)
+metadata/expected_asset_glb = "res://assets/cars/shas.glb"
+
+[node name="VehicleRealModel_2" parent="Vehicle_2_shas/GLBModelRoot" instance=ExtResource("22_glb")]
+metadata/grounded_y_zero = true
+
+[node name="Vehicle_3_patrol" parent="." instance=ExtResource("11_vehicle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0.25, -12)
+metadata/expected_asset_glb = "res://assets/cars/patrol.glb"
+
+[node name="VehicleRealModel_3" parent="Vehicle_3_patrol/GLBModelRoot" instance=ExtResource("23_glb")]
+metadata/grounded_y_zero = true
+
+[node name="Vehicle_4_hilux" parent="." instance=ExtResource("11_vehicle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0.25, -19.2)
+metadata/expected_asset_glb = "res://assets/cars/hilux.glb"
+
+[node name="VehicleRealModel_4" parent="Vehicle_4_hilux/GLBModelRoot" instance=ExtResource("24_glb")]
+metadata/grounded_y_zero = true
+
+[node name="WorldMaps" type="Node3D" parent="."]
+
+[node name="WorldMap_1_stunt_arena" parent="WorldMaps" groups=["world_maps"] instance=ExtResource("12_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+metadata/source_url = "https://sketchfab.com/3d-models/none-e6dcbf82496e4a9e8cf754bf66fc67ae"
+metadata/res_path = "res://assets/maps/arena.glb"
+metadata/grounded_y_zero = true
+
+[node name="WorldMap_2_city_map" parent="WorldMaps" groups=["world_maps"] instance=ExtResource("13_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 0, 0)
+metadata/source_url = "https://sketchfab.com/3d-models/none-f89770493e1649e4beca376209ca5bd9"
+metadata/res_path = "res://assets/maps/city.glb"
+metadata/grounded_y_zero = true
+
+[node name="WorldMap_3_desert_map" parent="WorldMaps" groups=["world_maps"] instance=ExtResource("14_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 900, 0, 0)
+metadata/source_url = "https://sketchfab.com/3d-models/none-ef8bb81713814d688487a81ae2467a51"
+metadata/res_path = "res://assets/maps/dunes.glb"
+metadata/grounded_y_zero = true
+
+[node name="WorldMap_4_core_building_house" parent="WorldMaps" groups=["world_maps"] instance=ExtResource("15_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1350, 0, 0)
+metadata/source_url = "https://sketchfab.com/3d-models/none-5a9e087fbd3a4ae79b4c51d6279f0466"
+metadata/res_path = "res://assets/models/world_building.glb"
+metadata/grounded_y_zero = true
+
+[node name="HarvestedAssets" type="Node3D" parent="."]
+
+[node name="HarvestedProp_1_character_driver" parent="HarvestedAssets" groups=["chunk_props"] instance=ExtResource("16_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -18)
+metadata/source_url = "https://sketchfab.com/3d-models/none-6a2ad3c3a74440c3809c0644d39b24b8"
+metadata/res_path = "res://assets/chars/driver.glb"
+metadata/grounded_y_zero = true
+metadata/visibility_range_end = 200.0
+
+[node name="HarvestedProp_2_npc_civilian_f1" parent="HarvestedAssets" groups=["chunk_props"] instance=ExtResource("17_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -18)
+metadata/source_url = "https://sketchfab.com/3d-models/none-f346fbd5280c40348c269f167c797220"
+metadata/res_path = "res://assets/models/characters/npc_civilian_f1_2.glb"
+metadata/grounded_y_zero = true
+metadata/visibility_range_end = 200.0
+
+[node name="HarvestedProp_3_npc_civilian_m2" parent="HarvestedAssets" groups=["chunk_props"] instance=ExtResource("18_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -18)
+metadata/source_url = "https://sketchfab.com/3d-models/none-9a6275c2f65e40ca9ea065e0fc3cd143"
+metadata/res_path = "res://assets/models/characters/npc_civilian_m2_3.glb"
+metadata/grounded_y_zero = true
+metadata/visibility_range_end = 200.0
+
+[node name="HarvestedProp_4_npc_merchant" parent="HarvestedAssets" groups=["chunk_props"] instance=ExtResource("19_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -18)
+metadata/source_url = "https://sketchfab.com/3d-models/none-148bfb493e3047b9a593695688ed10ce"
+metadata/res_path = "res://assets/models/characters/npc_merchant_4.glb"
+metadata/grounded_y_zero = true
+metadata/visibility_range_end = 200.0
+
+[node name="HarvestedProp_5_npc_soldier" parent="HarvestedAssets" groups=["chunk_props"] instance=ExtResource("20_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -36)
+metadata/source_url = "https://sketchfab.com/3d-models/none-a5909d9df5e74f5bade9676827cc1a0f"
+metadata/res_path = "res://assets/models/characters/npc_soldier_5.glb"
+metadata/grounded_y_zero = true
+metadata/visibility_range_end = 200.0
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]

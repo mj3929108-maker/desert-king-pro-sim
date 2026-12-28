@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2026-12-28T15:21:03.532Z",
+  "targetEngine": "Godot 4.3 Mobile",
+  "totalAssets": 13,
+  "assets": [
+    {
+      "id": "sk_e6dcbf82496e4a9e8cf754bf66fc67ae",
+      "name": "PS1 Axe",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "e6dcbf82496e4a9e8cf754bf66fc67ae",
+      "fallbackUids": [],
+      "targetResPath": "res://assets/maps/arena.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-e6dcbf82496e4a9e8cf754bf66fc67ae"
+    },
+    {
+      "id": "sk_f89770493e1649e4beca376209ca5bd9",
+      "name": "Futuristic city",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "f89770493e1649e4beca376209ca5bd9",
+      "fallbackUids": [
+        "00c4aa34478b492bafa37bd198587d14",
+        "45b227092fbe42edad4162d5eff5dc65",
+        "2880a251b89e4f0dba4e4c5ae161c0c4"
+      ],
+      "targetResPath": "res://assets/maps/city.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-f89770493e1649e4beca376209ca5bd9"
+    },
+    {
+      "id": "sk_6a2ad3c3a74440c3809c0644d39b24b8",
+      "name": "Sci-Fi Character - Dragon Warrior (Futuristic)",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "6a2ad3c3a74440c3809c0644d39b24b8",
+      "fallbackUids": [
+        "9a6275c2f65e40ca9ea065e0fc3cd143",
+        "d575463966684b09a01e8a265622bc22"
+      ],
+      "targetResPath": "res://assets/chars/driver.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-6a2ad3c3a74440c3809c0644d39b24b8"
+    },
+    {
+      "id": "sk_npc_f346fbd5280c40348c269f167c797220",
+      "name": "Animated Female Fighter 3D Model – Rigged & Game",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "f346fbd5280c40348c269f167c797220",
+      "fallbackUids": [],
+      "targetResPath": "res://assets/models/characters/npc_civilian_f1_2.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-f346fbd5280c40348c269f167c797220"
+    },
+    {
+      "id": "sk_npc_9a6275c2f65e40ca9ea065e0fc3cd143",
+      "name": "THREE EYES MAN",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "9a6275c2f65e40ca9ea065e0fc3cd143",
+      "fallbackUids": [
+        "d575463966684b09a01e8a265622bc22"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_civilian_m2_3.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-9a6275c2f65e40ca9ea065e0fc3cd143"
+    },
+    {
+      "id": "sk_npc_148bfb493e3047b9a593695688ed10ce",
+      "name": "Creepy Village Man - Horror Character",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "148bfb493e3047b9a593695688ed10ce",
+      "fallbackUids": [],
+      "targetResPath": "res://assets/models/characters/npc_merchant_4.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-148bfb493e3047b9a593695688ed10ce"
+    },
+    {
+      "id": "sk_npc_a5909d9df5e74f5bade9676827cc1a0f",
+      "name": "A black stone grenade launcher (Alan Wake)",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "a5909d9df5e74f5bade9676827cc1a0f",
+      "fallbackUids": [
+        "5611efc5c94b4f0782e326f9b00d3db7",
+        "414ae875fbcf4a00b3211fd7844623e9"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_soldier_5.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-a5909d9df5e74f5bade9676827cc1a0f"
+    },
+    {
+      "id": "sk_ef8bb81713814d688487a81ae2467a51",
+      "name": "Car Garage | Desert Garage Environment",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "ef8bb81713814d688487a81ae2467a51",
+      "fallbackUids": [],
+      "targetResPath": "res://assets/maps/dunes.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-ef8bb81713814d688487a81ae2467a51"
+    },
+    {
+      "id": "sk_7ae10b287a184453b19a83ed5b37c007",
+      "name": "Tata Tiago",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "7ae10b287a184453b19a83ed5b37c007",
+      "fallbackUids": [
+        "54da50507dde42c8aa274d5e53b47339",
+        "d8f4805061c54ffa99c1d6ea97dda76f",
+        "dad66ee4a05a4f51bd0b9bf64ba6d4ef"
+      ],
+      "targetResPath": "res://assets/cars/lc300.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-7ae10b287a184453b19a83ed5b37c007"
+    },
+    {
+      "id": "sk_54da50507dde42c8aa274d5e53b47339",
+      "name": "2016 Suzuki Ciaz",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "54da50507dde42c8aa274d5e53b47339",
+      "fallbackUids": [
+        "d8f4805061c54ffa99c1d6ea97dda76f",
+        "dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+        "e45dbd5e86df4090abf1651e74447e1f"
+      ],
+      "targetResPath": "res://assets/cars/shas.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-54da50507dde42c8aa274d5e53b47339"
+    },
+    {
+      "id": "sk_d1ad9558fe5743e48d3b5ff8625f497d",
+      "name": "Nissan Juke 2023 Red SUV | High-Detail 3D Model",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "d1ad9558fe5743e48d3b5ff8625f497d",
+      "fallbackUids": [],
+      "targetResPath": "res://assets/cars/patrol.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-d1ad9558fe5743e48d3b5ff8625f497d"
+    },
+    {
+      "id": "sk_37903ca457a54f6db65574b043fedb4a",
+      "name": "SUV-style vehicle with roof equipment",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "37903ca457a54f6db65574b043fedb4a",
+      "fallbackUids": [
+        "3216a810e6c94294a2c5207ea62e8d58",
+        "c7ed552136b14e6abe278fe634e0917d",
+        "bab77902c638427bb85e68b6762a481f"
+      ],
+      "targetResPath": "res://assets/cars/hilux.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-37903ca457a54f6db65574b043fedb4a"
+    },
+    {
+      "id": "sk_5a9e087fbd3a4ae79b4c51d6279f0466",
+      "name": "American vintage house ( with interior )",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "5a9e087fbd3a4ae79b4c51d6279f0466",
+      "fallbackUids": [
+        "ee89047544fe4141b9ae33e4e1898b45",
+        "45b227092fbe42edad4162d5eff5dc65",
+        "2880a251b89e4f0dba4e4c5ae161c0c4"
+      ],
+      "targetResPath": "res://assets/models/world_building.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-5a9e087fbd3a4ae79b4c51d6279f0466"
+    }
+  ]
+}
